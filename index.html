@@ -1,0 +1,1488 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rachelys Eternal Roses - Personaliza tu Ramo</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose: {
+              50: '#fff5f7',
+              100: '#ffe4e9',
+              200: '#fecdbe',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+              light: '#fef3c7',
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #fff5f7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #f43f5e;
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 0 4px 6px -1px rgba(244, 63, 94, 0.4);
+      border: 2px solid white;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 8px;
+      cursor: pointer;
+      background: #fbcfe8;
+      border-radius: 999px;
+    }
+
+    .card-option {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="text-gray-800 pb-12 antialiased">
+
+  <!-- Header Fijo / Principal -->
+  <header class="sticky top-0 z-40 bg-[#fff5f7]/95 backdrop-blur-md border-b border-rose-100 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-400 to-pink-300 flex items-center justify-center text-white text-lg shadow-md border-2 border-white">
+          <i class="fa-solid font-serif text-xl">R</i>
+        </div>
+        <div>
+          <h1 class="font-script text-2xl md:text-3xl text-rose-600 leading-none">Rachelys Eternal Roses</h1>
+          <p class="text-[11px] text-amber-700 font-serif italic">"Sé la razón por la que ella sonría hoy"</p>
+        </div>
+      </div>
+      <!-- Botón Admin / Precios -->
+      <button onclick="openAdminAuthModal()" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center space-x-1.5 shadow-sm hover:bg-amber-100 transition">
+        <i class="fa-solid fa-sliders text-amber-600"></i>
+        <span>Admin / Precios</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="max-w-2xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- PASO 1: Cantidad de Rosas y Material -->
+    <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-rose-100 card-option space-y-4">
+      <div class="flex items-center space-x-2">
+        <div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-sm">1</div>
+        <h2 class="font-serif text-lg font-bold text-gray-800 flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-rose-400"></i>
+          Selecciona Tamaño y Cantidad de Rosas:
+        </h2>
+      </div>
+
+      <!-- Selector de Tamaño / Tiers -->
+      <div class="grid grid-cols-3 gap-2 my-2">
+        <button onclick="setTier('small')" id="btnTierSmall" class="py-2.5 px-2 text-center rounded-2xl border transition">
+          <p class="font-bold text-xs text-gray-800">Pequeño</p>
+          <p class="text-[10px] text-gray-500">1 - 20 rosas</p>
+          <span class="inline-block mt-1 text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">$3.00 c/u</span>
+          <span class="block text-[10px] font-bold text-amber-700 mt-1">+ $10 mano de obra</span>
+        </button>
+        <button onclick="setTier('medium')" id="btnTierMedium" class="py-2.5 px-2 text-center rounded-2xl border transition">
+          <p class="font-bold text-xs text-gray-800">Mediano</p>
+          <p class="text-[10px] text-gray-500">30 - 45 rosas</p>
+          <span class="inline-block mt-1 text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">$2.50 c/u</span>
+          <span class="block text-[10px] font-bold text-amber-700 mt-1">+ $15 mano de obra</span>
+        </button>
+        <button onclick="setTier('large')" id="btnTierLarge" class="py-2.5 px-2 text-center rounded-2xl border transition">
+          <p class="font-bold text-xs text-gray-800">Grande</p>
+          <p class="text-[10px] text-gray-500">50+ rosas</p>
+          <span class="inline-block mt-1 text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">$2.00 c/u</span>
+          <span class="block text-[10px] font-bold text-amber-700 mt-1">+ $20 mano de obra</span>
+        </button>
+      </div>
+
+      <!-- Badge Informativo de Mano de Obra -->
+      <div class="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3 flex items-center justify-between text-xs">
+        <span class="text-gray-700 font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-hands-holding-circle text-amber-600"></i> Mano de Obra (Ramo <span id="laborTierName" class="font-bold text-gray-900">Mediano</span>):
+        </span>
+        <span id="laborPriceBadge" class="font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">+$15.00</span>
+      </div>
+
+      <div class="flex items-center justify-center space-x-4">
+        <button onclick="adjustRoses(-1)" class="w-10 h-10 rounded-full bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xl hover:bg-rose-100 transition flex items-center justify-center active:scale-95">-</button>
+        <div class="relative">
+          <input type="number" id="roseInput" min="1" max="100" value="30" onchange="onRoseInputChange(this.value)" class="w-24 text-center py-2 text-2xl font-bold border-2 border-rose-200 rounded-2xl focus:outline-none focus:border-rose-500 text-gray-800">
+        </div>
+        <button onclick="adjustRoses(1)" class="w-10 h-10 rounded-full bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xl hover:bg-rose-100 transition flex items-center justify-center active:scale-95">+</button>
+      </div>
+
+      <div class="px-2">
+        <input type="range" id="roseSlider" min="30" max="45" value="30" oninput="onRoseSliderChange(this.value)">
+        <div class="flex justify-between text-xs text-gray-500 font-medium mt-2">
+          <span id="roseMinLabel">Mín: 30</span>
+          <span id="pricePerRoseLabel" class="text-rose-500 font-bold">$2.50 por rosa (Mediano)</span>
+          <span id="roseMaxLabel">Máx: 45</span>
+        </div>
+      </div>
+
+      <!-- OPCIÓN FLORES DE SEDA ($5 POR CADA 20 FLORES) -->
+      <div class="mt-4 pt-3 border-t border-rose-100">
+        <div class="border border-rose-100 bg-rose-50/30 rounded-2xl p-3.5 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-spa text-base"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-gray-800">Flores de Seda (Acabado Premium)</p>
+              <p class="text-xs text-gray-500">$5.00 por cada paquete de 20 flores</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="adjustSilkPacks(-1)" class="w-8 h-8 rounded-full bg-white border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-50 shadow-sm">-</button>
+            <div class="text-center min-w-[85px]">
+              <span id="silkPacksDisplay" class="font-bold text-xs text-gray-800 block">0 paquetes</span>
+              <span id="silkPriceDisplay" class="text-[10px] text-amber-700 font-bold">+$0.00</span>
+            </div>
+            <button onclick="adjustSilkPacks(1)" class="w-8 h-8 rounded-full bg-white border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-50 shadow-sm">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 2: Forma del Ramo y Papel Coreano -->
+    <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-rose-100 card-option space-y-5">
+      <div class="flex items-start space-x-3">
+        <div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">2</div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-gray-900 leading-tight">Forma del Ramo y Papel Coreano</h2>
+          <p class="text-xs text-gray-500 mt-0.5">El papel se calcula automáticamente según la cantidad de rosas ($<span id="paperPriceUnitLabel">1.25</span> por pliego)</p>
+        </div>
+      </div>
+
+      <!-- Forma del diseño -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Forma del Diseño:</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="shapeRedondo" onclick="setShape('redondo')" class="cursor-pointer border-2 border-rose-400 bg-rose-50/40 rounded-2xl p-3.5 flex items-center justify-between transition">
+            <div class="flex items-center space-x-3">
+              <div class="w-7 h-7 rounded-full border-2 border-rose-500 flex items-center justify-center bg-white">
+                <div class="w-3.5 h-3.5 rounded-full bg-rose-500"></div>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-gray-800">Redondo Clásico</p>
+                <p class="text-xs text-gray-500">Domo floral tradicional</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-600 rounded-full border border-emerald-200">Incluido</span>
+          </div>
+
+          <div id="shapeCorazon" onclick="setShape('corazon')" class="cursor-pointer border-2 border-gray-100 bg-white rounded-2xl p-3.5 flex items-center justify-between transition hover:border-rose-200">
+            <div class="flex items-center space-x-3">
+              <div class="w-7 h-7 rounded-full border-2 border-gray-300 flex items-center justify-center bg-white text-rose-400">
+                <i class="fa-solid fa-heart text-xs"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-gray-800">Forma de Corazón</p>
+                <p class="text-xs text-gray-500">Estructura romántica especial</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-semibold bg-amber-50 text-amber-700 rounded-full border border-amber-200">+$5.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caja Estimación de Papel -->
+      <div class="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="text-amber-700 text-xl"><i class="fa-solid fa-box-open"></i></div>
+          <div>
+            <p class="font-bold text-xs text-gray-800">Papel Coreano Estimado Automáticamente</p>
+            <p id="paperCalcDetail" class="text-xs text-gray-600">Para 30 rosas lleva 5 pliegos ($1.25 c/u)</p>
+          </div>
+        </div>
+        <span id="paperCalcTotalBadge" class="font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full text-sm">$6.25</span>
+      </div>
+
+      <!-- Color de Papel Coreano -->
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500">Color del Papel Coreano:</label>
+          <span id="selectedPaperLabel" class="text-xs font-bold text-rose-500 uppercase">Rosa Pastel</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="paperColorGrid"></div>
+      </div>
+    </section>
+
+    <!-- PASO 3: Color de Rosas y Alfileres de Brillo -->
+    <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-rose-100 card-option space-y-5">
+      <div class="flex items-start space-x-3">
+        <div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">3</div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-gray-900 leading-tight">Color de Rosas y Alfileres de Brillo</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Elige 1 o 2 colores y añade cristales brillantes en el centro de las rosas</p>
+        </div>
+      </div>
+
+      <!-- Toggle 2 colores -->
+      <div class="flex items-center justify-between bg-amber-50/50 p-2.5 px-4 rounded-2xl border border-amber-100">
+        <span class="text-sm font-bold text-gray-700">Combinar 2 Colores</span>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="toggleDualColor" class="sr-only peer" onchange="toggleDualColorMode(this.checked)">
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+        </label>
+      </div>
+
+      <!-- Selectores de color de rosa -->
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500" id="roseColorTitle">Color Principal:</span>
+          <span id="selectedRoseColorLabel" class="text-xs font-bold text-rose-500 uppercase">Rosa Bebé</span>
+        </div>
+        
+        <div id="dualColorTabs" class="hidden flex space-x-2 mb-3">
+          <button onclick="setActiveRoseTab('primary')" id="tabPrimary" class="flex-1 py-1.5 text-xs font-bold rounded-xl bg-rose-500 text-white shadow-sm">Color 1 (50%)</button>
+          <button onclick="setActiveRoseTab('secondary')" id="tabSecondary" class="flex-1 py-1.5 text-xs font-bold rounded-xl bg-gray-100 text-gray-600">Color 2 (50%)</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2" id="roseColorGrid"></div>
+      </div>
+
+      <hr class="border-rose-100">
+
+      <!-- Alfileres de Brillo -->
+      <div>
+        <div class="flex justify-between items-start mb-1">
+          <div>
+            <p class="font-bold text-sm text-gray-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-gem text-amber-500"></i> Alfileres de Brillo para el Centro
+            </p>
+            <p class="text-xs text-gray-500">Tarifa: $0.25 por cada 4 alfileres de cristal</p>
+          </div>
+          <span class="text-xs font-bold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-200">+$0.25 / 4 alfileres</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 my-3">
+          <button onclick="setPinsMode('none')" id="btnPinsNone" class="py-2.5 px-2 text-xs font-bold rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">Sin brillos ($0)</button>
+          <button onclick="setPinsMode('per_rose')" id="btnPinsPerRose" class="py-2.5 px-2 text-xs font-bold rounded-xl border-2 border-rose-400 bg-rose-500 text-white shadow-sm">1 en cada rosa ✨</button>
+          <button onclick="setPinsMode('custom')" id="btnPinsCustom" class="py-2.5 px-2 text-xs font-bold rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">Elegir cantidad</button>
+        </div>
+
+        <div class="flex items-center justify-between bg-rose-50/30 p-3 rounded-2xl border border-rose-100">
+          <div class="text-xs font-medium text-gray-700">
+            <span id="pinsCountLabel" class="font-bold text-gray-900">30 alfileres</span>
+            <span id="pinsSetsLabel" class="text-gray-500 ml-1">(8 sets de 4)</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="adjustPins(-4)" class="w-8 h-8 rounded-full bg-white border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-50">-4</button>
+            <span id="pinsCountDisplay" class="w-8 text-center font-bold text-sm">30</span>
+            <button onclick="adjustPins(4)" class="w-8 h-8 rounded-full bg-white border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-50">+4</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 4: Lazos de Satén y Letras en la Cinta -->
+    <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-rose-100 card-option space-y-5">
+      <div class="flex items-start space-x-3">
+        <div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">4</div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-gray-900 leading-tight">Lazos de Satén y Letras en la Cinta</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Elige el color de cinta, los lazos ($3 c/u o $6 ambos) y el mensaje impreso ($2.00)</p>
+        </div>
+      </div>
+
+      <!-- Color de Cinta -->
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Color de Cinta y Lazos:</span>
+          <span id="selectedRibbonLabel" class="text-xs font-bold text-rose-500 uppercase">Dorado Satén</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5" id="ribbonColorGrid"></div>
+      </div>
+
+      <!-- Lazos Decorativos -->
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Lazos Decorativos de Satén:</span>
+          <button onclick="toggleBothBows()" class="text-xs font-bold text-rose-500 underline hover:text-rose-600">Marcar ambos lazos ($6.00)</button>
+        </div>
+        
+        <div class="space-y-2.5">
+          <div id="cardBowLateral" onclick="toggleBow('lateral')" class="cursor-pointer border-2 border-rose-400 bg-rose-50/30 rounded-2xl p-3 flex items-center justify-between transition">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-pink-100 text-rose-500 flex items-center justify-center">
+                <i class="fa-solid fa-ribbon text-base"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-gray-800">Lazo Lateral del Ramo</p>
+                <p class="text-xs text-gray-500">Moño elegante al costado</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">+$3.00</span>
+          </div>
+
+          <div id="cardBowWaist" onclick="toggleBow('waist')" class="cursor-pointer border-2 border-rose-400 bg-rose-50/30 rounded-2xl p-3 flex items-center justify-between transition">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-pink-100 text-rose-500 flex items-center justify-center">
+                <i class="fa-solid fa-gift text-base"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-gray-800">Lazo Abajo / Cintura</p>
+                <p class="text-xs text-gray-500">Moño principal con caídas</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">+$3.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letras en la Cinta -->
+      <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-200/60 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-sm text-gray-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-nib text-rose-400"></i> Letras en la Cinta (Banda impresa)
+          </span>
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">+$2.00</span>
+        </div>
+
+        <input type="text" id="ribbonTextInput" value="Sé la razón por la que ella sonría hoy" oninput="onCustomRibbonTextChange(this.value)" placeholder="Escribe tu frase aquí..." class="w-full bg-white border border-rose-200 rounded-xl px-3.5 py-2 text-sm text-gray-800 focus:outline-none focus:border-rose-400">
+
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setRibbonPreset('Te Amo Mucho ❤️')" class="px-3 py-1 bg-white border border-rose-200 text-gray-700 rounded-full text-xs hover:bg-rose-50 font-medium">Te Amo Mucho ❤️</button>
+          <button onclick="setRibbonPreset('Feliz Cumpleaños ✨')" class="px-3 py-1 bg-white border border-rose-200 text-gray-700 rounded-full text-xs hover:bg-rose-50 font-medium">Feliz Cumpleaños ✨</button>
+          <button onclick="setRibbonPreset('Para Ti Mi Reina 👑')" class="px-3 py-1 bg-white border border-rose-200 text-gray-700 rounded-full text-xs hover:bg-rose-50 font-medium">Para Ti Mi Reina 👑</button>
+          <button onclick="setRibbonPreset('Sé la razón por la que ella sonría hoy')" class="px-3 py-1 bg-white border border-rose-200 text-gray-700 rounded-full text-xs hover:bg-rose-50 font-medium">Frase Rachelys 🎀</button>
+          <button onclick="setRibbonPreset('Sin letras')" class="px-3 py-1 bg-gray-100 border border-gray-200 text-gray-500 rounded-full text-xs hover:bg-gray-200 font-medium">Sin letras</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 5: Accesorios y Decoraciones Especiales -->
+    <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-rose-100 card-option space-y-4">
+      <div class="flex items-start space-x-3">
+        <div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">5</div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-gray-900 leading-tight">Accesorios y Decoraciones Especiales</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Añade mariposas 3D, coronas decorativas, tiara o pin para tarjeta</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Mariposas 3D -->
+        <div class="border border-rose-100 rounded-2xl p-3 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-gray-800">Decoración Mariposas 3D</p>
+              <p class="text-xs text-gray-500">3 mariposas por $1.00</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="adjustButterflies(-3)" class="w-8 h-8 rounded-full bg-rose-50 border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-100">-</button>
+            <div class="text-center min-w-[70px]">
+              <span id="butterflyCountDisplay" class="font-bold text-xs text-gray-800 block">3 mariposas</span>
+              <span id="butterflyPriceDisplay" class="text-[10px] text-amber-700 font-bold">+$1.00</span>
+            </div>
+            <button onclick="adjustButterflies(3)" class="w-8 h-8 rounded-full bg-rose-50 border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-100">+</button>
+          </div>
+        </div>
+
+        <!-- Coronas de Decoración -->
+        <div class="border border-rose-100 rounded-2xl p-3 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-gray-800">Coronas de Decoración</p>
+              <p class="text-xs text-gray-500">Mini coronas metálicas ($1.00 c/u)</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="adjustCrowns(-1)" class="w-8 h-8 rounded-full bg-rose-50 border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-100">-</button>
+            <div class="text-center min-w-[70px]">
+              <span id="crownCountDisplay" class="font-bold text-xs text-gray-800 block">0 coronas</span>
+              <span id="crownPriceDisplay" class="text-[10px] text-amber-700 font-bold">+$0.00</span>
+            </div>
+            <button onclick="adjustCrowns(1)" class="w-8 h-8 rounded-full bg-rose-50 border border-rose-200 text-rose-600 font-bold text-sm flex items-center justify-center hover:bg-rose-100">+</button>
+          </div>
+        </div>
+
+        <!-- Tiara Protagonista -->
+        <div id="cardTiara" onclick="toggleTiara()" class="cursor-pointer border border-rose-100 rounded-2xl p-3 flex items-center justify-between transition hover:border-rose-300">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-chess-queen"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-gray-800">Tiara Protagonista</p>
+              <p class="text-xs text-gray-500">Tiara grande con cristales</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">+$5.00</span>
+        </div>
+
+        <!-- Pin para Tarjeta -->
+        <div id="cardPin" onclick="toggleCardPin()" class="cursor-pointer border border-rose-100 rounded-2xl p-3 flex items-center justify-between transition hover:border-rose-300">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-gray-800">Pin para Carta / Tarjeta</p>
+              <p class="text-xs text-gray-500">Soporte dorado + tarjetita</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">+$1.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 6: Resumen de tu Ramo y Pedido -->
+    <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-rose-100 card-option space-y-5">
+      <div class="flex items-start space-x-3">
+        <div class="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">6</div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-gray-900 leading-tight">Resumen de tu Ramo y Pedido</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Revisa el desglose completo y envíalo directo a Rachelys Eternal Roses</p>
+        </div>
+      </div>
+
+      <!-- Formulario Cliente -->
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">TU NOMBRE *</label>
+          <input type="text" id="inputClientName" oninput="updateSummary()" placeholder="Ej: Valeria Gómez" class="w-full bg-white border border-rose-200 rounded-2xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-rose-400">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">FECHA DE ENTREGA *</label>
+          <input type="date" id="inputDeliveryDate" onchange="updateSummary()" class="w-full bg-white border border-rose-200 rounded-2xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-rose-400">
+        </div>
+
+        <!-- MÉTODO DE ENTREGA -->
+        <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100 space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700">MÉTODO DE ENTREGA *</label>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- RECOGER EN PUNTO -->
+            <div id="cardDeliveryPickup" onclick="setDeliveryMethod('pickup')" class="cursor-pointer border-2 border-rose-500 bg-white rounded-2xl p-3 flex flex-col justify-between transition">
+              <div class="flex items-center space-x-2.5 mb-1">
+                <input type="radio" name="deliveryOpt" id="radioPickup" checked class="accent-rose-500">
+                <span class="font-bold text-xs text-gray-800">Recoger en punto de entrega</span>
+              </div>
+              <p class="text-[11px] text-emerald-600 font-semibold pl-6">Gratis ($0.00)</p>
+              <div class="mt-2 text-[11px] text-gray-500 bg-rose-50/80 p-2 rounded-xl border border-rose-100">
+                <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i> 14199 N interestate hwy 35
+              </div>
+            </div>
+
+            <!-- ENVÍO A DOMICILIO -->
+            <div id="cardDeliveryShip" onclick="setDeliveryMethod('delivery')" class="cursor-pointer border-2 border-gray-200 bg-white rounded-2xl p-3 flex flex-col justify-between transition">
+              <div class="flex items-center space-x-2.5 mb-1">
+                <input type="radio" name="deliveryOpt" id="radioDelivery" class="accent-rose-500">
+                <span class="font-bold text-xs text-gray-800">Envío a domicilio</span>
+              </div>
+              <p class="text-[11px] text-amber-700 font-semibold pl-6">$1.50 por milla</p>
+              <div class="mt-2">
+                <label class="text-[10px] font-bold text-gray-500 block">DISTANCIA EN MILLAS:</label>
+                <input type="number" id="inputDeliveryMiles" min="1" max="100" value="5" oninput="onMilesChange(this.value)" onclick="event.stopPropagation()" class="w-full bg-gray-50 border border-rose-200 rounded-xl px-2.5 py-1 text-xs text-gray-800 font-bold focus:outline-none focus:border-rose-400 mt-0.5">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">DIRECCIÓN O NOTAS ADICIONALES (OPCIONAL)</label>
+          <input type="text" id="inputNotes" oninput="updateSummary()" placeholder="Ej: Dirección exacta de entrega / Nota especial" class="w-full bg-white border border-rose-200 rounded-2xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-rose-400">
+        </div>
+      </div>
+
+      <!-- DESGLOSE TRANSPARENTE -->
+      <div class="bg-rose-50/20 border border-rose-100 rounded-2xl p-4 space-y-2 text-xs">
+        <p class="font-bold text-gray-500 tracking-wider uppercase text-[11px] mb-2">Desglose Transparente</p>
+
+        <div id="breakdownItems" class="space-y-1.5 text-gray-700"></div>
+
+        <hr class="border-rose-100 my-2">
+
+        <div class="flex justify-between items-center pt-1 text-base">
+          <span class="font-bold text-gray-900">Total Final:</span>
+          <span id="finalTotalDisplay" class="font-bold font-serif text-2xl text-rose-600">$57.75 USD</span>
+        </div>
+      </div>
+
+      <!-- VISTA PREVIA MENSAJE WHATSAPP -->
+      <div class="space-y-2">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-600">MENSAJE LISTO PARA WHATSAPP:</span>
+          <button onclick="copyFormattedMessage()" class="text-xs font-semibold text-rose-500 hover:text-rose-600 flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i> Copiar resumen
+          </button>
+        </div>
+
+        <div class="bg-amber-50/40 border border-amber-200/60 rounded-2xl p-4 font-mono text-xs text-gray-700 leading-relaxed overflow-x-auto whitespace-pre-wrap max-h-60" id="whatsappPreview"></div>
+      </div>
+
+      <!-- BOTONES DE ACCIÓN -->
+      <div class="space-y-2.5 pt-2">
+        <button onclick="sendToWhatsApp()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-bold text-base shadow-md shadow-emerald-500/20 flex items-center justify-center space-x-2 transition active:scale-[0.99]">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Enviar Pedido por WhatsApp</span>
+        </button>
+
+        <button onclick="copyFormattedMessage()" class="w-full py-3 bg-white border border-rose-200 hover:bg-rose-50 text-rose-600 rounded-2xl font-semibold text-sm flex items-center justify-center space-x-2 transition">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copiar Mensaje</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center space-y-1 pt-4 pb-6">
+      <h3 class="font-script text-3xl text-rose-500">Rachelys Eternal Roses</h3>
+      <p class="text-xs text-amber-700 font-serif italic">"Sé la razón por la que ella sonría hoy"</p>
+      <p class="text-[11px] text-gray-400 pt-2">Hecho a mano con amor · Rosas eternas que nunca se marchitan ✨</p>
+    </footer>
+
+  </main>
+
+  <!-- MODAL ADMIN AUTH -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-rose-100 text-center">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl shadow-sm">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <div>
+        <h3 class="font-serif font-bold text-lg text-gray-900">Acceso Administrador</h3>
+        <p class="text-xs text-gray-500 mt-1">Ingresa el PIN de seguridad</p>
+      </div>
+
+      <div class="space-y-2">
+        <input type="password" id="inputAdminPin" placeholder="Ingrese PIN" maxlength="10" onkeyup="if(event.key === 'Enter') verifyAdminPin()" class="w-full text-center tracking-widest text-lg font-bold border-2 border-rose-200 rounded-2xl px-4 py-2.5 focus:outline-none focus:border-rose-500">
+        <p id="authErrorMsg" class="text-xs font-semibold text-rose-600 hidden">⚠️ Acceso denegado: PIN incorrecto</p>
+      </div>
+
+      <div class="flex space-x-2 pt-2">
+        <button onclick="verifyAdminPin()" class="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-bold text-xs shadow-md transition">Ingresar</button>
+        <button onclick="closeAdminAuthModal()" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-semibold text-xs transition">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AJUSTES ADMIN / PRECIOS -->
+  <div id="adminModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-rose-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-rose-100 pb-3">
+        <h3 class="font-serif font-bold text-lg text-gray-900 flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-amber-500"></i> Configuración de Precios
+        </h3>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center hover:bg-gray-200">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Pequeño (1-20):</label>
+            <input type="number" step="0.10" id="adminPriceRoseSmall" class="w-full border border-gray-200 rounded-xl px-2 py-1.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Mediano (30-45):</label>
+            <input type="number" step="0.10" id="adminPriceRoseMedium" class="w-full border border-gray-200 rounded-xl px-2 py-1.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Grande (50+):</label>
+            <input type="number" step="0.10" id="adminPriceRoseLarge" class="w-full border border-gray-200 rounded-xl px-2 py-1.5">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Mano Obra Pequeño:</label>
+            <input type="number" step="1.00" id="adminPriceLaborSmall" class="w-full border border-gray-200 rounded-xl px-2 py-1.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Mano Obra Mediano:</label>
+            <input type="number" step="1.00" id="adminPriceLaborMedium" class="w-full border border-gray-200 rounded-xl px-2 py-1.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Mano Obra Grande:</label>
+            <input type="number" step="1.00" id="adminPriceLaborLarge" class="w-full border border-gray-200 rounded-xl px-2 py-1.5">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Precio por Pliego Papel Coreano ($ USD):</label>
+          <input type="number" step="0.05" id="adminPricePaper" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Suplemento Flores de Seda ($ por cada 20 flores):</label>
+          <input type="number" step="1.00" id="adminPriceSilkPack" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Precio Envío por Milla ($ USD):</label>
+          <input type="number" step="0.10" id="adminPriceMile" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Recargo Forma de Corazón ($ USD):</label>
+          <input type="number" step="0.50" id="adminPriceHeart" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Precio por Set de 4 Alfileres ($ USD):</label>
+          <input type="number" step="0.05" id="adminPricePins" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Precio por Lazo de Satén ($ USD):</label>
+          <input type="number" step="0.50" id="adminPriceBow" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Precio Mensaje Impreso en Cinta ($ USD):</label>
+          <input type="number" step="0.50" id="adminPriceRibbonText" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Número de WhatsApp de Destino:</label>
+          <input type="text" id="adminPhone" placeholder="13059103968" class="w-full border border-gray-200 rounded-xl px-3 py-2">
+        </div>
+
+        <hr class="border-gray-100 my-2">
+
+        <div class="bg-amber-50/50 p-3 rounded-2xl border border-amber-200/60">
+          <label class="block font-bold text-amber-900 mb-1">🔑 Cambiar PIN de Administrador:</label>
+          <input type="password" id="adminNewPin" placeholder="Nuevo PIN" class="w-full bg-white border border-amber-200 rounded-xl px-3 py-2 text-xs">
+        </div>
+      </div>
+
+      <div class="pt-2 flex space-x-2">
+        <button onclick="saveAdminSettings()" class="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-bold text-xs shadow-md">Guardar Cambios</button>
+        <button onclick="closeAdminModal()" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-semibold text-xs">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow-xl opacity-0 transition duration-300 pointer-events-none flex items-center space-x-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMsg">¡Copiado al portapapeles!</span>
+  </div>
+
+  <!-- LÓGICA DE APLICACIÓN -->
+  <script>
+    // ESTADO PRINCIPAL
+    let state = {
+      selectedTier: 'medium',
+      roseCount: 30,
+      silkPacks: 0,
+      shape: 'redondo', // 'redondo' | 'corazon'
+      paperColor: 'Rosa Pastel',
+      dualColor: false,
+      primaryRoseColor: 'Rosa Bebé',
+      secondaryRoseColor: 'Blanco Puro',
+      activeRoseTab: 'primary',
+      pinsMode: 'per_rose', // 'none' | 'per_rose' | 'custom'
+      pinsCount: 30,
+      ribbonColor: 'Dorado Satén',
+      bowLateral: true,
+      bowWaist: true,
+      ribbonText: 'Sé la razón por la que ella sonría hoy',
+      butterflies: 3,
+      crowns: 0,
+      tiara: false,
+      cardPin: false,
+      deliveryMethod: 'pickup', // 'pickup' | 'delivery'
+      deliveryMiles: 5,
+      pickupAddress: '14199 N interestate hwy 35',
+      clientName: '',
+      deliveryDate: '',
+      notes: ''
+    };
+
+    // PRECIOS BASE Y TARIFAS
+    let prices = {
+      smallRosePrice: 3.00,   // Pequeño (1 a 20 rosas)
+      mediumRosePrice: 2.50,  // Mediano (30 a 45 rosas)
+      largeRosePrice: 2.00,   // Grande (55+ rosas)
+      smallLaborPrice: 10.00,  // Mano de obra Pequeño
+      mediumLaborPrice: 15.00, // Mano de obra Mediano
+      largeLaborPrice: 20.00,  // Mano de obra Grande
+      paperSheetPrice: 1.25,
+      rosesPerPaperSheet: 6,
+      silkPricePer20: 5.00, // $5 por cada 20 flores de seda
+      heartShapePrice: 5.00,
+      pinSetPrice: 0.25, // per 4 pins
+      bowPrice: 3.00,
+      ribbonTextPrice: 2.00, // Mensaje del lazo $2.00
+      butterflySetPrice: 1.00, // 3 por $1.00
+      miniCrownPrice: 1.00, // $1.00 c/u
+      tiaraPrice: 5.00, // Tiara $5.00
+      cardPinPrice: 1.00, // Pin para carta $1.00
+      deliveryPricePerMile: 1.50,
+      whatsappPhone: '13059103968',
+      adminPin: '1607'
+    };
+
+    // OBTENER TARÍFA Y TAMAÑO SEGÚN CANTIDAD DE ROSAS
+    function getTierBounds(tierKey) {
+      if (tierKey === 'small') return { min: 1, max: 20 };
+      if (tierKey === 'medium') return { min: 30, max: 45 };
+      return { min: 50, max: 100 };
+    }
+
+    function getRoseTierInfo(count) {
+      if (state.selectedTier === 'small') {
+        return { name: 'Pequeño', key: 'small', unitPrice: prices.smallRosePrice, laborPrice: prices.smallLaborPrice };
+      } else if (state.selectedTier === 'medium') {
+        return { name: 'Mediano', key: 'medium', unitPrice: prices.mediumRosePrice, laborPrice: prices.mediumLaborPrice };
+      } else {
+        return { name: 'Grande', key: 'large', unitPrice: prices.largeRosePrice, laborPrice: prices.largeLaborPrice };
+      }
+    }
+
+    function setTier(tier) {
+      state.selectedTier = tier;
+      const bounds = getTierBounds(tier);
+      if (state.roseCount < bounds.min || state.roseCount > bounds.max) {
+        if (tier === 'small') state.roseCount = 15;
+        if (tier === 'medium') state.roseCount = 30;
+        if (tier === 'large') state.roseCount = 50;
+      }
+
+      if (state.pinsMode === 'per_rose') {
+        state.pinsCount = state.roseCount;
+      }
+      updateUI();
+    }
+
+    // OPCIONES DE COLORES
+    const paperColors = [
+      { name: 'Rosa Pastel', bg: '#fbcfe8', border: '#eab308' },
+      { name: 'Blanco Perlado', bg: '#ffffff', border: '#eab308' },
+      { name: 'Negro Elegante', bg: '#18181b', border: '#eab308' },
+      { name: 'Crema Champagne', bg: '#fef3c7', border: '#eab308' },
+      { name: 'Lila Suave', bg: '#e9d5ff', border: '#eab308' },
+      { name: 'Rojo Vino', bg: '#881337', border: '#eab308' }
+    ];
+
+    const roseColors = [
+      { name: 'Rosa Bebé', bg: '#fbcfe8' },
+      { name: 'Rosa Fucsia', bg: '#e11d48' },
+      { name: 'Rojo Pasión', bg: '#dc2626' },
+      { name: 'Blanco Puro', bg: '#ffffff' },
+      { name: 'Lila Lavanda', bg: '#c084fc' },
+      { name: 'Azul Cielo', bg: '#38bdf8' },
+      { name: 'Amarillo Pastel', bg: '#fef08a' },
+      { name: 'Negro Satén', bg: '#18181b' },
+      { name: 'Dorado Champagne', bg: '#eab308' },
+      { name: 'Vino Tinto', bg: '#7f1d1d' }
+    ];
+
+    const ribbonColors = [
+      { name: 'Dorado Satén', bg: '#ca8a04' },
+      { name: 'Rosa Coquette', bg: '#f472b6' },
+      { name: 'Rojo Carmesí', bg: '#b91c1c' },
+      { name: 'Blanco Marfil', bg: '#f5f5f4' },
+      { name: 'Negro Satén', bg: '#18181b' },
+      { name: 'Champagne', bg: '#d97706' }
+    ];
+
+    // INICIALIZACIÓN
+    window.onload = function() {
+      loadSavedSettings();
+      renderPaperColors();
+      renderRoseColors();
+      renderRibbonColors();
+      updateUI();
+    };
+
+    function loadSavedSettings() {
+      try {
+        const saved = localStorage.getItem('rachelys_admin_settings');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          prices = { ...prices, ...parsed };
+        }
+      } catch (e) {
+        console.error('Error cargando configuración local:', e);
+      }
+    }
+
+    // HANDLERS PASO 1 (ROSA & FLORES DE SEDA)
+    function adjustRoses(delta) {
+      const bounds = getTierBounds(state.selectedTier);
+      let val = state.roseCount + delta;
+      if (val < bounds.min) val = bounds.min;
+      if (val > bounds.max) val = bounds.max;
+      state.roseCount = val;
+      if (state.pinsMode === 'per_rose') {
+        state.pinsCount = val;
+      }
+      updateUI();
+    }
+
+    function onRoseInputChange(val) {
+      const bounds = getTierBounds(state.selectedTier);
+      let num = parseInt(val) || bounds.min;
+      num = Math.max(bounds.min, Math.min(bounds.max, num));
+      state.roseCount = num;
+      if (state.pinsMode === 'per_rose') {
+        state.pinsCount = num;
+      }
+      updateUI();
+    }
+
+    function onRoseSliderChange(val) {
+      const bounds = getTierBounds(state.selectedTier);
+      let num = parseInt(val) || bounds.min;
+      num = Math.max(bounds.min, Math.min(bounds.max, num));
+      state.roseCount = num;
+      if (state.pinsMode === 'per_rose') {
+        state.pinsCount = num;
+      }
+      updateUI();
+    }
+
+    function adjustSilkPacks(delta) {
+      let val = state.silkPacks + delta;
+      if (val < 0) val = 0;
+      state.silkPacks = val;
+      updateUI();
+    }
+
+    // HANDLERS PASO 2 (FORMA & PAPEL)
+    function setShape(shape) {
+      state.shape = shape;
+      updateUI();
+    }
+
+    function selectPaperColor(name) {
+      state.paperColor = name;
+      updateUI();
+    }
+
+    // HANDLERS PASO 3 (COLORES & ALFILERES)
+    function toggleDualColorMode(enabled) {
+      state.dualColor = enabled;
+      state.activeRoseTab = 'primary';
+      updateUI();
+    }
+
+    function setActiveRoseTab(tab) {
+      state.activeRoseTab = tab;
+      updateUI();
+    }
+
+    function selectRoseColor(name) {
+      if (state.dualColor && state.activeRoseTab === 'secondary') {
+        state.secondaryRoseColor = name;
+      } else {
+        state.primaryRoseColor = name;
+      }
+      updateUI();
+    }
+
+    function setPinsMode(mode) {
+      state.pinsMode = mode;
+      if (mode === 'none') {
+        state.pinsCount = 0;
+      } else if (mode === 'per_rose') {
+        state.pinsCount = state.roseCount;
+      }
+      updateUI();
+    }
+
+    function adjustPins(delta) {
+      state.pinsMode = 'custom';
+      let count = state.pinsCount + delta;
+      if (count < 0) count = 0;
+      state.pinsCount = count;
+      updateUI();
+    }
+
+    // HANDLERS PASO 4 (LAZOS & IMPRESIÓN)
+    function selectRibbonColor(name) {
+      state.ribbonColor = name;
+      updateUI();
+    }
+
+    function toggleBow(type) {
+      if (type === 'lateral') state.bowLateral = !state.bowLateral;
+      if (type === 'waist') state.bowWaist = !state.bowWaist;
+      updateUI();
+    }
+
+    function toggleBothBows() {
+      state.bowLateral = true;
+      state.bowWaist = true;
+      updateUI();
+    }
+
+    function onCustomRibbonTextChange(val) {
+      state.ribbonText = val;
+      updateSummary();
+    }
+
+    function setRibbonPreset(preset) {
+      state.ribbonText = preset;
+      document.getElementById('ribbonTextInput').value = preset;
+      updateSummary();
+    }
+
+    // HANDLERS PASO 5 (ACCESORIOS)
+    function adjustButterflies(delta) {
+      let b = state.butterflies + delta;
+      if (b < 0) b = 0;
+      state.butterflies = b;
+      updateUI();
+    }
+
+    function adjustCrowns(delta) {
+      let c = state.crowns + delta;
+      if (c < 0) c = 0;
+      state.crowns = c;
+      updateUI();
+    }
+
+    function toggleTiara() {
+      state.tiara = !state.tiara;
+      updateUI();
+    }
+
+    function toggleCardPin() {
+      state.cardPin = !state.cardPin;
+      updateUI();
+    }
+
+    // ENTREGA
+    function setDeliveryMethod(method) {
+      state.deliveryMethod = method;
+      const cardPickup = document.getElementById('cardDeliveryPickup');
+      const cardShip = document.getElementById('cardDeliveryShip');
+      const radioPickup = document.getElementById('radioPickup');
+      const radioDelivery = document.getElementById('radioDelivery');
+
+      if (method === 'pickup') {
+        cardPickup.className = "cursor-pointer border-2 border-rose-500 bg-white rounded-2xl p-3 flex flex-col justify-between transition";
+        cardShip.className = "cursor-pointer border-2 border-gray-200 bg-white rounded-2xl p-3 flex flex-col justify-between transition";
+        radioPickup.checked = true;
+        radioDelivery.checked = false;
+      } else {
+        cardShip.className = "cursor-pointer border-2 border-rose-500 bg-white rounded-2xl p-3 flex flex-col justify-between transition";
+        cardPickup.className = "cursor-pointer border-2 border-gray-200 bg-white rounded-2xl p-3 flex flex-col justify-between transition";
+        radioDelivery.checked = true;
+        radioPickup.checked = false;
+      }
+      updateUI();
+    }
+
+    function onMilesChange(val) {
+      const miles = parseInt(val) || 1;
+      state.deliveryMiles = Math.max(1, miles);
+      updateUI();
+    }
+
+    // RENDERIZADO DE GRIDS
+    function renderPaperColors() {
+      const container = document.getElementById('paperColorGrid');
+      container.innerHTML = paperColors.map(c => `
+        <div onclick="selectPaperColor('${c.name}')" class="cursor-pointer border-2 rounded-2xl p-2.5 flex items-center space-x-2 transition ${state.paperColor === c.name ? 'border-rose-500 bg-rose-50/50' : 'border-gray-100 bg-white hover:border-gray-200'}">
+          <div class="w-6 h-6 rounded-full border border-gray-300 shadow-sm shrink-0" style="background-color: ${c.bg}; border-color: ${c.border}"></div>
+          <div class="overflow-hidden">
+            <p class="font-bold text-xs text-gray-800 truncate">${c.name}</p>
+            <p class="text-[10px] text-amber-700">Filo Dorado</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoseColors() {
+      const container = document.getElementById('roseColorGrid');
+      const currentColor = (state.dualColor && state.activeRoseTab === 'secondary') ? state.secondaryRoseColor : state.primaryRoseColor;
+
+      container.innerHTML = roseColors.map(c => `
+        <div onclick="selectRoseColor('${c.name}')" class="cursor-pointer border-2 rounded-2xl p-2.5 flex items-center space-x-2 transition ${currentColor === c.name ? 'border-rose-500 bg-rose-50/50' : 'border-gray-100 bg-white hover:border-gray-200'}">
+          <div class="w-6 h-6 rounded-full border border-gray-200 shadow-sm shrink-0" style="background-color: ${c.bg}"></div>
+          <p class="font-bold text-xs text-gray-800 truncate">${c.name}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRibbonColors() {
+      const container = document.getElementById('ribbonColorGrid');
+      container.innerHTML = ribbonColors.map(c => `
+        <div onclick="selectRibbonColor('${c.name}')" class="cursor-pointer border-2 rounded-2xl p-2 flex flex-col items-center justify-center text-center transition ${state.ribbonColor === c.name ? 'border-rose-500 bg-rose-50/50' : 'border-gray-100 bg-white hover:border-gray-200'}">
+          <div class="w-6 h-6 rounded-full border border-gray-200 shadow-sm mb-1" style="background-color: ${c.bg}"></div>
+          <span class="font-bold text-[11px] text-gray-800 truncate w-full">${c.name}</span>
+        </div>
+      `).join('');
+    }
+
+    // CÁLCULO GENERAL DE PRECIOS
+    function calculateTotal() {
+      let total = 0;
+
+      // 1. Rosas Base (según tier)
+      const tierInfo = getRoseTierInfo(state.roseCount);
+      const rosesCost = state.roseCount * tierInfo.unitPrice;
+      const laborCost = tierInfo.laborPrice;
+      total += rosesCost + laborCost;
+
+      // 1b. Suplemento Flores de Seda ($5 por cada paquete de 20 flores)
+      const silkCost = state.silkPacks * prices.silkPricePer20;
+      total += silkCost;
+
+      // 2. Papel Coreano
+      const paperSheets = Math.ceil(state.roseCount / prices.rosesPerPaperSheet);
+      const paperCost = paperSheets * prices.paperSheetPrice;
+      total += paperCost;
+
+      // Forma Corazón
+      const heartCost = state.shape === 'corazon' ? prices.heartShapePrice : 0;
+      total += heartCost;
+
+      // 3. Alfileres
+      const pinSets = Math.ceil(state.pinsCount / 4);
+      const pinsCost = pinSets * prices.pinSetPrice;
+      total += pinsCost;
+
+      // 4. Lazos
+      const bowsCount = (state.bowLateral ? 1 : 0) + (state.bowWaist ? 1 : 0);
+      const bowsCost = bowsCount * prices.bowPrice;
+      total += bowsCost;
+
+      // Cinta impresa ($2.00)
+      const textCost = (state.ribbonText && state.ribbonText !== 'Sin letras') ? prices.ribbonTextPrice : 0;
+      total += textCost;
+
+      // 5. Accesorios
+      const butterflySets = Math.ceil(state.butterflies / 3);
+      const butterfliesCost = butterflySets * prices.butterflySetPrice;
+      const crownsCost = state.crowns * prices.miniCrownPrice;
+      const tiaraCost = state.tiara ? prices.tiaraPrice : 0;
+      const cardPinCost = state.cardPin ? prices.cardPinPrice : 0;
+
+      total += (butterfliesCost + crownsCost + tiaraCost + cardPinCost);
+
+      // 6. Envío
+      let deliveryCost = 0;
+      if (state.deliveryMethod === 'delivery') {
+        deliveryCost = state.deliveryMiles * prices.deliveryPricePerMile;
+        total += deliveryCost;
+      }
+
+      return {
+        total,
+        tierInfo,
+        rosesCost,
+        laborCost,
+        silkPacks: state.silkPacks,
+        silkCost,
+        paperSheets,
+        paperCost,
+        heartCost,
+        pinsCost,
+        pinSets,
+        bowsCost,
+        textCost,
+        butterfliesCost,
+        crownsCost,
+        tiaraCost,
+        cardPinCost,
+        deliveryCost
+      };
+    }
+
+    // REFRESCAR INTERFAZ COMPLETA
+    function updateUI() {
+      // Step 1
+      const bounds = getTierBounds(state.selectedTier);
+      const tierInfo = getRoseTierInfo(state.roseCount);
+
+      const roseSlider = document.getElementById('roseSlider');
+      const roseInput = document.getElementById('roseInput');
+
+      roseSlider.min = bounds.min;
+      roseSlider.max = bounds.max;
+      roseSlider.value = state.roseCount;
+
+      roseInput.min = bounds.min;
+      roseInput.max = bounds.max;
+      roseInput.value = state.roseCount;
+
+      document.getElementById('roseMinLabel').innerText = `Mín: ${bounds.min}`;
+      document.getElementById('roseMaxLabel').innerText = `Máx: ${bounds.max}`;
+      document.getElementById('pricePerRoseLabel').innerText = `$${tierInfo.unitPrice.toFixed(2)} por rosa (${tierInfo.name})`;
+      
+      // Actualizar información de mano de obra en Paso 1
+      document.getElementById('laborTierName').innerText = tierInfo.name;
+      document.getElementById('laborPriceBadge').innerText = `+$${tierInfo.laborPrice.toFixed(2)}`;
+
+      // Botones de Tier
+      const btnSmall = document.getElementById('btnTierSmall');
+      const btnMedium = document.getElementById('btnTierMedium');
+      const btnLarge = document.getElementById('btnTierLarge');
+
+      btnSmall.className = state.selectedTier === 'small' 
+        ? "py-2.5 px-2 text-center rounded-2xl border-2 border-rose-500 bg-rose-50 transition shadow-sm" 
+        : "py-2.5 px-2 text-center rounded-2xl border border-gray-200 bg-white hover:border-rose-200 transition";
+
+      btnMedium.className = state.selectedTier === 'medium' 
+        ? "py-2.5 px-2 text-center rounded-2xl border-2 border-rose-500 bg-rose-50 transition shadow-sm" 
+        : "py-2.5 px-2 text-center rounded-2xl border border-gray-200 bg-white hover:border-rose-200 transition";
+
+      btnLarge.className = state.selectedTier === 'large' 
+        ? "py-2.5 px-2 text-center rounded-2xl border-2 border-rose-500 bg-rose-50 transition shadow-sm" 
+        : "py-2.5 px-2 text-center rounded-2xl border border-gray-200 bg-white hover:border-rose-200 transition";
+
+      // Contador interactivo de paquetes de Flores de Seda
+      const silkCostCalc = state.silkPacks * prices.silkPricePer20;
+      document.getElementById('silkPacksDisplay').innerText = `${state.silkPacks} ${state.silkPacks === 1 ? 'paquete' : 'paquetes'} (${state.silkPacks * 20} fl.)`;
+      document.getElementById('silkPriceDisplay').innerText = `+$${silkCostCalc.toFixed(2)}`;
+
+      // Step 2
+      document.getElementById('paperPriceUnitLabel').innerText = prices.paperSheetPrice.toFixed(2);
+      const shapeRedondo = document.getElementById('shapeRedondo');
+      const shapeCorazon = document.getElementById('shapeCorazon');
+
+      if (state.shape === 'redondo') {
+        shapeRedondo.className = "cursor-pointer border-2 border-rose-500 bg-rose-50/40 rounded-2xl p-3.5 flex items-center justify-between transition";
+        shapeCorazon.className = "cursor-pointer border-2 border-gray-100 bg-white rounded-2xl p-3.5 flex items-center justify-between transition hover:border-rose-200";
+      } else {
+        shapeCorazon.className = "cursor-pointer border-2 border-rose-500 bg-rose-50/40 rounded-2xl p-3.5 flex items-center justify-between transition";
+        shapeRedondo.className = "cursor-pointer border-2 border-gray-100 bg-white rounded-2xl p-3.5 flex items-center justify-between transition hover:border-rose-200";
+      }
+
+      const paperSheets = Math.ceil(state.roseCount / prices.rosesPerPaperSheet);
+      const paperTotal = paperSheets * prices.paperSheetPrice;
+      document.getElementById('paperCalcDetail').innerText = `Para ${state.roseCount} rosas lleva ${paperSheets} pliegos ($${prices.paperSheetPrice.toFixed(2)} c/u)`;
+      document.getElementById('paperCalcTotalBadge').innerText = `$${paperTotal.toFixed(2)}`;
+      document.getElementById('selectedPaperLabel').innerText = state.paperColor;
+      renderPaperColors();
+
+      // Step 3
+      document.getElementById('toggleDualColor').checked = state.dualColor;
+      const dualTabs = document.getElementById('dualColorTabs');
+      const roseTitle = document.getElementById('roseColorTitle');
+
+      if (state.dualColor) {
+        dualTabs.classList.remove('hidden');
+        roseTitle.innerText = "SELECCIONA COLORES:";
+        document.getElementById('selectedRoseColorLabel').innerText = `${state.primaryRoseColor} + ${state.secondaryRoseColor}`;
+        
+        document.getElementById('tabPrimary').className = state.activeRoseTab === 'primary' 
+          ? 'flex-1 py-1.5 text-xs font-bold rounded-xl bg-rose-500 text-white shadow-sm' 
+          : 'flex-1 py-1.5 text-xs font-bold rounded-xl bg-gray-100 text-gray-600';
+        document.getElementById('tabSecondary').className = state.activeRoseTab === 'secondary' 
+          ? 'flex-1 py-1.5 text-xs font-bold rounded-xl bg-rose-500 text-white shadow-sm' 
+          : 'flex-1 py-1.5 text-xs font-bold rounded-xl bg-gray-100 text-gray-600';
+      } else {
+        dualTabs.classList.add('hidden');
+        roseTitle.innerText = "COLOR PRINCIPAL:";
+        document.getElementById('selectedRoseColorLabel').innerText = state.primaryRoseColor;
+      }
+
+      renderRoseColors();
+
+      // Alfileres
+      document.getElementById('btnPinsNone').className = state.pinsMode === 'none' 
+        ? 'py-2.5 px-2 text-xs font-bold rounded-xl border-2 border-rose-400 bg-rose-500 text-white shadow-sm' 
+        : 'py-2.5 px-2 text-xs font-bold rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50';
+      document.getElementById('btnPinsPerRose').className = state.pinsMode === 'per_rose' 
+        ? 'py-2.5 px-2 text-xs font-bold rounded-xl border-2 border-rose-400 bg-rose-500 text-white shadow-sm' 
+        : 'py-2.5 px-2 text-xs font-bold rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50';
+      document.getElementById('btnPinsCustom').className = state.pinsMode === 'custom' 
+        ? 'py-2.5 px-2 text-xs font-bold rounded-xl border-2 border-rose-400 bg-rose-500 text-white shadow-sm' 
+        : 'py-2.5 px-2 text-xs font-bold rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50';
+
+      document.getElementById('pinsCountDisplay').innerText = state.pinsCount;
+      document.getElementById('pinsCountLabel').innerText = `${state.pinsCount} alfileres`;
+      const setsCount = Math.ceil(state.pinsCount / 4);
+      document.getElementById('pinsSetsLabel').innerText = `(${setsCount} sets de 4)`;
+
+      // Step 4
+      document.getElementById('selectedRibbonLabel').innerText = state.ribbonColor;
+      renderRibbonColors();
+
+      const cardBowLat = document.getElementById('cardBowLateral');
+      const cardBowWa = document.getElementById('cardBowWaist');
+      cardBowLat.className = state.bowLateral 
+        ? 'cursor-pointer border-2 border-rose-400 bg-rose-50/40 rounded-2xl p-3 flex items-center justify-between transition' 
+        : 'cursor-pointer border-2 border-gray-100 bg-white rounded-2xl p-3 flex items-center justify-between transition hover:border-rose-200';
+      cardBowWa.className = state.bowWaist 
+        ? 'cursor-pointer border-2 border-rose-400 bg-rose-50/40 rounded-2xl p-3 flex items-center justify-between transition' 
+        : 'cursor-pointer border-2 border-gray-100 bg-white rounded-2xl p-3 flex items-center justify-between transition hover:border-rose-200';
+
+      // Step 5
+      document.getElementById('butterflyCountDisplay').innerText = `${state.butterflies} mariposas`;
+      const bfCost = Math.ceil(state.butterflies / 3) * prices.butterflySetPrice;
+      document.getElementById('butterflyPriceDisplay').innerText = `+$${bfCost.toFixed(2)}`;
+
+      document.getElementById('crownCountDisplay').innerText = `${state.crowns} coronas`;
+      const crCost = state.crowns * prices.miniCrownPrice;
+      document.getElementById('crownPriceDisplay').innerText = `+$${crCost.toFixed(2)}`;
+
+      const cardTiara = document.getElementById('cardTiara');
+      cardTiara.className = state.tiara 
+        ? 'cursor-pointer border-2 border-rose-400 bg-rose-50/40 rounded-2xl p-3 flex items-center justify-between transition' 
+        : 'cursor-pointer border border-rose-100 rounded-2xl p-3 flex items-center justify-between transition hover:border-rose-300';
+
+      const cardPin = document.getElementById('cardPin');
+      cardPin.className = state.cardPin 
+        ? 'cursor-pointer border-2 border-rose-400 bg-rose-50/40 rounded-2xl p-3 flex items-center justify-between transition' 
+        : 'cursor-pointer border border-rose-100 rounded-2xl p-3 flex items-center justify-between transition hover:border-rose-300';
+
+      updateSummary();
+    }
+
+    // GENERAR VISTA PREVIA Y DESGLOSE
+    function updateSummary() {
+      state.clientName = document.getElementById('inputClientName').value.trim();
+      state.deliveryDate = document.getElementById('inputDeliveryDate').value;
+      state.notes = document.getElementById('inputNotes').value.trim();
+
+      const calc = calculateTotal();
+
+      let html = '';
+      html += `<div class="flex justify-between"><span>${state.roseCount} Rosas (${calc.tierInfo.name} · $${calc.tierInfo.unitPrice.toFixed(2)} c/u)</span><span class="font-bold">$${calc.rosesCost.toFixed(2)}</span></div>`;
+      html += `<div class="flex justify-between text-amber-800 font-medium"><span>Mano de Obra (${calc.tierInfo.name})</span><span class="font-bold">+$${calc.laborCost.toFixed(2)}</span></div>`;
+      
+      if (state.silkPacks > 0) {
+        html += `<div class="flex justify-between text-rose-600"><span>Flores de Seda (${state.silkPacks} ${state.silkPacks === 1 ? 'paquete de 20' : 'paquetes de 20'} · ${state.silkPacks * 20} flores)</span><span class="font-bold">+$${calc.silkCost.toFixed(2)}</span></div>`;
+      }
+
+      html += `<div class="flex justify-between"><span>Papel Coreano (${calc.paperSheets} pliegos x $${prices.paperSheetPrice.toFixed(2)})</span><span class="font-bold">$${calc.paperCost.toFixed(2)}</span></div>`;
+
+      if (calc.heartCost > 0) {
+        html += `<div class="flex justify-between"><span>Diseño Forma de Corazón</span><span class="font-bold">+$${calc.heartCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.pinsCost > 0) {
+        html += `<div class="flex justify-between"><span>Alfileres de Brillo (${state.pinsCount} alfileres)</span><span class="font-bold">+$${calc.pinsCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.bowsCost > 0) {
+        html += `<div class="flex justify-between"><span>Lazo(s) de Satén</span><span class="font-bold">+$${calc.bowsCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.textCost > 0) {
+        html += `<div class="flex justify-between"><span>Letras Personalizadas en Cinta</span><span class="font-bold">+$${calc.textCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.butterfliesCost > 0) {
+        html += `<div class="flex justify-between"><span>Mariposas 3D (${state.butterflies} unidades)</span><span class="font-bold">+$${calc.butterfliesCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.crownsCost > 0) {
+        html += `<div class="flex justify-between"><span>Mini Coronas (${state.crowns} unidades)</span><span class="font-bold">+$${calc.crownsCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.tiaraCost > 0) {
+        html += `<div class="flex justify-between"><span>Tiara Protagonista</span><span class="font-bold">+$${calc.tiaraCost.toFixed(2)}</span></div>`;
+      }
+      if (calc.cardPinCost > 0) {
+        html += `<div class="flex justify-between"><span>Pin para Carta / Tarjeta</span><span class="font-bold">+$${calc.cardPinCost.toFixed(2)}</span></div>`;
+      }
+
+      if (state.deliveryMethod === 'pickup') {
+        html += `<div class="flex justify-between text-emerald-700 font-medium"><span>Punto de Entrega (${state.pickupAddress})</span><span class="font-bold">Gratis</span></div>`;
+      } else {
+        html += `<div class="flex justify-between text-amber-800 font-medium"><span>Envío a Domicilio (${state.deliveryMiles} mi x $${prices.deliveryPricePerMile.toFixed(2)})</span><span class="font-bold">+$${calc.deliveryCost.toFixed(2)}</span></div>`;
+      }
+
+      document.getElementById('breakdownItems').innerHTML = html;
+      document.getElementById('finalTotalDisplay').innerText = `$${calc.total.toFixed(2)} USD`;
+
+      const roseColorText = state.dualColor 
+        ? `${state.primaryRoseColor} y ${state.secondaryRoseColor}` 
+        : state.primaryRoseColor;
+
+      const deliveryDetailsText = state.deliveryMethod === 'pickup'
+        ? `Recoger en punto de entrega: ${state.pickupAddress}`
+        : `Envío a domicilio (${state.deliveryMiles} millas) - Costo: $${calc.deliveryCost.toFixed(2)} USD`;
+
+      const msg = `🌸 *PEDIDO - RACHELYS ETERNAL ROSES* 🌸
+_"Sé la razón por la que ella sonría hoy"_
+
+👤 *Cliente:* ${state.clientName || '(Sin especificar)'}
+📅 *Fecha de entrega:* ${state.deliveryDate || '(Por definir)'}
+🚚 *Entrega:* ${deliveryDetailsText}
+
+✨ *PERSONALIZACIÓN DEL RAMO:*
+🌹 *Tamaño y Rosas:* ${calc.tierInfo.name} (${state.roseCount} rosas · $${calc.tierInfo.unitPrice.toFixed(2)} c/u) ${state.silkPacks > 0 ? `(+${state.silkPacks * 20} Flores de Seda)` : ''}
+🔨 *Mano de Obra:* $${calc.laborCost.toFixed(2)} USD (${calc.tierInfo.name})
+💖 *Forma:* ${state.shape === 'corazon' ? 'Forma de Corazón' : 'Redondo Clásico'}
+🎨 *Color de rosas:* ${roseColorText}
+📄 *Papel Coreano:* ${state.paperColor}
+✨ *Alfileres de Brillo:* ${state.pinsCount} alfileres
+🎀 *Cinta y Lazos:* ${state.ribbonColor} (${state.bowLateral ? 'Lazo Lateral ' : ''}${state.bowWaist ? 'Lazo Cintura' : ''})
+🖊️ *Mensaje en la Cinta:* ${state.ribbonText || 'Sin letras'}
+
+👑 *ACCESORIOS ADICIONALES:*
+• Mariposas 3D: ${state.butterflies}
+• Coronas: ${state.crowns}
+• Tiara: ${state.tiara ? 'Sí' : 'No'}
+• Pin para Carta: ${state.cardPin ? 'Sí' : 'No'}
+
+📝 *Notas adicionales:* ${state.notes || 'Ninguna'}
+
+💰 *TOTAL FINAL:* $${calc.total.toFixed(2)} USD`;
+
+      document.getElementById('whatsappPreview').innerText = msg;
+    }
+
+    // ENVIAR A WHATSAPP (DIRECTO A https://wa.me/13059103968)
+    function sendToWhatsApp() {
+      const text = document.getElementById('whatsappPreview').innerText;
+      const encodedText = encodeURIComponent(text);
+      const targetPhone = (prices.whatsappPhone || '13059103968').replace(/\D/g, '');
+      const directUrl = `https://wa.me/${targetPhone}?text=${encodedText}`;
+      window.open(directUrl, '_blank');
+    }
+
+    function copyFormattedMessage() {
+      const text = document.getElementById('whatsappPreview').innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('¡Mensaje copiado al portapapeles!'));
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('¡Mensaje copiado al portapapeles!');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    // SEGURIDAD & ADMIN (PIN 1607)
+    function openAdminAuthModal() {
+      document.getElementById('inputAdminPin').value = '';
+      document.getElementById('authErrorMsg').classList.add('hidden');
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputAdminPin').focus(), 100);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const enteredPin = document.getElementById('inputAdminPin').value.trim();
+      if (enteredPin === prices.adminPin) {
+        closeAdminAuthModal();
+        openAdminModal();
+        showToast('🔓 Acceso concedido');
+      } else {
+        document.getElementById('authErrorMsg').classList.remove('hidden');
+      }
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      document.getElementById('adminPriceRoseSmall').value = prices.smallRosePrice;
+      document.getElementById('adminPriceRoseMedium').value = prices.mediumRosePrice;
+      document.getElementById('adminPriceRoseLarge').value = prices.largeRosePrice;
+      document.getElementById('adminPriceLaborSmall').value = prices.smallLaborPrice;
+      document.getElementById('adminPriceLaborMedium').value = prices.mediumLaborPrice;
+      document.getElementById('adminPriceLaborLarge').value = prices.largeLaborPrice;
+      document.getElementById('adminPricePaper').value = prices.paperSheetPrice;
+      document.getElementById('adminPriceSilkPack').value = prices.silkPricePer20;
+      document.getElementById('adminPriceMile').value = prices.deliveryPricePerMile;
+      document.getElementById('adminPriceHeart').value = prices.heartShapePrice;
+      document.getElementById('adminPricePins').value = prices.pinSetPrice;
+      document.getElementById('adminPriceBow').value = prices.bowPrice;
+      document.getElementById('adminPriceRibbonText').value = prices.ribbonTextPrice;
+      document.getElementById('adminPhone').value = prices.whatsappPhone;
+      document.getElementById('adminNewPin').value = '';
+    }
+
+    function saveAdminSettings() {
+      prices.smallRosePrice = parseFloat(document.getElementById('adminPriceRoseSmall').value) || 3.00;
+      prices.mediumRosePrice = parseFloat(document.getElementById('adminPriceRoseMedium').value) || 2.50;
+      prices.largeRosePrice = parseFloat(document.getElementById('adminPriceRoseLarge').value) || 2.00;
+      prices.smallLaborPrice = parseFloat(document.getElementById('adminPriceLaborSmall').value) || 10.00;
+      prices.mediumLaborPrice = parseFloat(document.getElementById('adminPriceLaborMedium').value) || 15.00;
+      prices.largeLaborPrice = parseFloat(document.getElementById('adminPriceLaborLarge').value) || 20.00;
+      prices.paperSheetPrice = parseFloat(document.getElementById('adminPricePaper').value) || 1.25;
+      prices.silkPricePer20 = parseFloat(document.getElementById('adminPriceSilkPack').value) || 5.00;
+      prices.deliveryPricePerMile = parseFloat(document.getElementById('adminPriceMile').value) || 1.50;
+      prices.heartShapePrice = parseFloat(document.getElementById('adminPriceHeart').value) || 5.00;
+      prices.pinSetPrice = parseFloat(document.getElementById('adminPricePins').value) || 0.25;
+      prices.bowPrice = parseFloat(document.getElementById('adminPriceBow').value) || 3.00;
+      prices.ribbonTextPrice = parseFloat(document.getElementById('adminPriceRibbonText').value) || 2.00;
+      prices.whatsappPhone = document.getElementById('adminPhone').value.trim() || '13059103968';
+
+      const newPin = document.getElementById('adminNewPin').value.trim();
+      if (newPin.length > 0) {
+        prices.adminPin = newPin;
+      }
+
+      try {
+        localStorage.setItem('rachelys_admin_settings', JSON.stringify(prices));
+      } catch (e) {
+        console.error('Error guardando configuración:', e);
+      }
+
+      closeAdminModal();
+      updateUI();
+      showToast('¡Configuración de precios actualizada!');
+    }
+  </script>
+</body>
+</html>
+```
